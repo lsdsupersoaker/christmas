@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><base href="/christmas/"><meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Merry Christmas!</title>
+<style>
+*{margin:0;box-sizing:border-box}
+body{background:#2a0a2a;color:#f5f0e8;font-family:Helvetica,Arial,sans-serif;min-height:100vh;padding-bottom:140px}
+
+
+
+.wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:20px;z-index:1}
+h1{text-align:center;font-size:1.6em;margin:20px 0 4px;color:#a8e6cf}
+.sub{text-align:center;font-size:1em;margin-bottom:24px;font-style:italic}
+.main{display:flex;gap:24px;align-items:flex-start}
+.art{flex:0 0 280px;max-width:280px}
+.art img{width:100%;height:auto;display:block;border-radius:8px;border:2px solid #a8e6cf}
+.tracks{flex:1;list-style:none}
+.tracks li{padding:10px 12px;border-bottom:1px solid rgba(168,230,207,.1);cursor:pointer;display:flex;justify-content:space-between;align-items:center;border-radius:4px;transition:background .2s}
+.tracks li:hover{background:rgba(168,230,207,.08)}
+.tracks li.active{background:rgba(168,230,207,.18);border-left:3px solid #a8e6cf}
+.tracks li .num{color:#a8e6cf;margin-right:10px;font-size:.85em;min-width:20px}
+.tracks li .title{flex:1}
+.tracks li .dur{color:#a8e6cf;font-size:.85em;margin-left:8px}
+.player{position:fixed;bottom:0;left:0;right:0;background:#1e051e;border-top:2px solid #a8e6cf;padding:12px 16px;z-index:10;display:flex;flex-direction:column;align-items:center;gap:8px}
+.player .now{font-size:.9em;color:#a8e6cf;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.player audio{width:100%;max-width:400px;height:32px}
+.btns{display:flex;gap:12px;align-items:center}
+.btns button{background:none;border:2px solid #a8e6cf;color:#f5f0e8;font-size:1.1em;padding:8px 16px;border-radius:6px;cursor:pointer;transition:all .2s}
+.btns button:hover{background:#a8e6cf;color:#2a0a2a}
+.btns .play-btn{font-size:1.4em;padding:8px 24px}
+.total{text-align:center;font-size:.8em;color:#a8e6cf;margin-top:16px}
+@media(max-width:640px){.main{flex-direction:column;align-items:center}.art{flex:none;max-width:260px;width:100%}.tracks{width:100%}}
+body{background:radial-gradient(ellipse at top,#391533,transparent 640px),#180f24;padding-bottom:calc(175px + env(safe-area-inset-bottom))}.player{background:#1b1027;padding-bottom:calc(12px + env(safe-area-inset-bottom))}.art img{border:0;box-shadow:0 14px 42px #0a051577}.art{position:sticky;top:30px}.tracks li{min-height:46px;line-height:1.35}.btns button{min-height:44px;font-size:16px;border-width:1px;border-radius:24px;padding:6px 14px}.btns .play-btn{background:#a8e6cf;color:#180f24;font-size:18px;min-width:70px}.btns{gap:8px}.tracks li .dur{font-variant-numeric:tabular-nums}.wrap{max-width:940px}h1{font-size:clamp(21px,5vw,36px);letter-spacing:-.03em}.sub{margin-top:8px}.player audio{height:36px}@media(max-width:640px){.art{position:static;max-width:240px}.wrap{padding:12px}.main{gap:15px}}body::before{position:fixed;inset:-24% -10% -4%;pointer-events:none;opacity:.09;content:"";background:var(--scene,url("./cover.jpg")) center 75%/cover no-repeat;z-index:0}body{background:linear-gradient(125deg,#321c44,#271731 62%,#152f3e);background-attachment:fixed}
+.canvas{position:relative;aspect-ratio:1;overflow:hidden;border-radius:12px;box-shadow:0 14px 40px #10041860}
+.canvas img{position:absolute;inset:0;box-shadow:none;border-radius:0;width:100%;height:100%;object-fit:cover;transition:opacity .65s ease}
+.canvas img[hidden]{display:none}
+.sequence{display:flex;gap:4px;margin:15px 0 0}
+.sequence i{height:3px;flex:1;background:#ffffff38;border-radius:4px}
+.sequence i.lit{background:#ffad86}
+.tracks{background:#27183388;border-radius:10px;overflow:hidden}
+.tracks li{border-radius:0;min-height:48px}.tracks li.active{background:#a8e6cf25}
+.player{background:#251732fa;border-top:1px solid #abedd780}
+
+.player .now{display:flex;gap:12px;align-items:center;font-weight:600;font-size:16px}
+body{padding-bottom:calc(198px + env(safe-area-inset-bottom))}
+.art{flex-basis:320px;max-width:320px}
+@media(max-width:640px){.art{flex-basis:auto;max-width: min(65vw,285px)}.main{gap:20px}.sequence{margin-top:10px}.sub{margin-bottom:16px}.tracks li{padding:12px 9px}.player .now{font-size:14px}.player{padding-top:8px;gap:5px}}
+@media(prefers-reduced-motion:reduce){.canvas img{transition:none}}
+body{isolation:isolate;background:#231327}
+.wrap{position:static;z-index:auto;max-width:1140px}
+.main{display:block}
+.art{position:fixed;inset:0;width:100%;height:100%;max-width:none;pointer-events:none;z-index:-1}
+.canvas{position:absolute;inset:0;aspect-ratio:auto;border-radius:0;box-shadow:none}
+.canvas img[src$="cover.jpg"]{height:128%;top:-28%;object-position:50% 76%}
+.canvas:after{content:"";position:absolute;inset:0;background:linear-gradient(#160b24b8,transparent 24%,transparent 65%,#160b2480)}
+.sequence{display:none}
+h1,.sub,.total{text-shadow:0 2px 6px #140920,0 0 16px #140920}
+h1{color:white;font:italic 2.1rem Georgia,serif;margin-top:8px}
+.sub{margin-bottom:22svh}
+.tracks{padding:8px;background:#190c27ba;border-radius:28px;backdrop-filter:blur(10px)}
+.tracks li.active,.btns button{border-radius:40px}
+.player{background:#180b23da;backdrop-filter:blur(16px)}
+@media(min-width:800px){.tracks,.total{width:44%;margin-left:auto}h1,.sub{position:fixed;left:5vw;width:43vw;top:12vh;margin:0}h1{font-size:4.6vw}.sub{top:calc(12vh + 6vw);font-size:1.3rem}.wrap{padding-top:5vh}}
+
+
+#trackList {
+  list-style: none;
+  padding: 0;
+  margin:0 auto;max-width:330px;backdrop-filter:none;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  position: relative;
+  z-index: 1;
+}
+
+#trackList li {
+  display: flex;
+  align-items: center;
+  min-height: 32px;font-size:13px;transition:opacity .15s;
+  padding: 0 12px;
+  color: white;
+  opacity: 0.48;
+  text-shadow: 0 1px 3px #120822,0 0 5px #130927;
+  background: transparent;
+  border: none;
+}
+
+#trackList li span {
+  color: inherit;
+}
+
+#trackList li:hover,
+#trackList li:focus-visible,
+#trackList li:active {
+  opacity: 1;
+}
+
+.player,
+.btns button,.btns button:hover,.btns .play-btn {
+  box-sizing: border-box;
+  background: transparent;
+  color: white;
+  border: none;
+  backdrop-filter:none;
+}
+
+body:before,.total{display:none}
+.sub{margin-bottom:16px}
+#trackList{overflow:visible}
+#trackList li.active:not(:hover):not(:focus-visible):not(:active){opacity:.76}
+.player{padding:6px 0 calc(3px + env(safe-area-inset-bottom));gap:0;pointer-events:none}
+.player .now,.btns button{color:white;font-size:13px;text-shadow:0 1px 4px #100521}
+.player .btns,.player input{pointer-events:auto}
+#seek{appearance:none;width:min(68vw,280px);height:24px;background:transparent;cursor:pointer}
+#seek::-webkit-slider-runnable-track{height:2px;background:#ffffff80}
+#seek::-webkit-slider-thumb{appearance:none;width:9px;height:9px;margin-top:-3.5px;border-radius:50%;background:white}
+body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+@media(min-width:800px){#trackList{margin:0 4% 0 auto}}
+@media(max-width:799px){#trackList{max-height:calc(100dvh - 230px - env(safe-area-inset-bottom));min-height:120px;overflow-y:auto;scrollbar-width:none}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<h1>Merry Christmas!</h1>
+<p class="sub">Love, Alice</p>
+<div class="main">
+<div class="art"><div class="canvas"><img id="cover" src="./cover.jpg" alt="LSD Super Soaker · 44:44"><img id="layer" alt="" hidden></div><div class="sequence" aria-hidden="true"></div></div>
+<ul class="tracks" id="trackList"></ul>
+</div>
+<p class="total">16 tracks · 44:44</p>
+</div>
+<div class="player">
+<div class="now"><span id="nowPlaying" aria-live="polite">Food and Housing Free</span></div>
+<input id="seek" type="range" aria-label="Seek" min="0" max="1000" value="0"><audio id="audio" preload="metadata"></audio>
+<div class="btns">
+<button id="prevBtn">⏮ Prev</button>
+<button class="play-btn" id="playBtn">▶</button>
+<button id="nextBtn">Next ⏭</button>
+</div>
+</div>
+<script>
+const tracks=[{"title": "Food and Housing Free", "audio": "./01.m4a", "duration": 96.30260770975056}, {"title": "Cardboard Boxes", "audio": "./02.m4a", "duration": 57.77378684807256}, {"title": "Natural Corridor", "audio": "./03.m4a", "duration": 114.9468253968254}, {"title": "Normal People", "audio": "./04.m4a", "duration": 41.96648526077097}, {"title": "Depose the Rich", "audio": "./05.m4a", "duration": 293.19380952380953}, {"title": "In the Lab", "audio": "./06.m4a", "duration": 547.1938095238095}, {"title": "Existential Requirements", "audio": "./07.m4a", "duration": 159.52768707482994}, {"title": "How Many Drones?", "audio": "./08.m4a", "duration": 180.19487528344672}, {"title": "Melt", "audio": "./09.m4a", "duration": 96.37086167800453}, {"title": "Les Brown", "audio": "./10.m4a", "duration": 72.99378684807256}, {"title": "(I've Got a) Golden Ticket", "audio": "./11.m4a", "duration": 126.38219954648527}, {"title": "Seeds of the Dead / Strangling Fruit", "audio": "./12.m4a", "duration": 415.48124716553286}, {"title": "Starting Fires", "audio": "./13.m4a", "duration": 156.5105215419501}, {"title": "I Got My Soul Back", "audio": "./14.m4a", "duration": 88.98401360544217}, {"title": "I Like My Plants", "audio": "./15.m4a", "duration": 157.13748299319727}, {"title": "Can You Hook It Up?", "audio": "./16.m4a", "duration": 79.04}];
+const audio=document.getElementById('audio');
+const nowPlaying=document.getElementById('nowPlaying');
+const playBtn=document.getElementById('playBtn');
+const list=document.getElementById('trackList');
+let current=-1;
+
+function fmt(s){s=Math.round(s);const m=Math.floor(s/60);const sec=s%60;return m+':'+(sec<10?'0':'')+sec}
+
+tracks.forEach((t,i)=>{
+  const li=document.createElement('li');
+  li.innerHTML=`<span class="num">${i+1}</span><span class="title">${t.title}</span><span class="dur">${fmt(t.duration)}</span>`;
+  li.addEventListener('click',()=>playTrack(i));
+  li.tabIndex=0;li.setAttribute('role','button');li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();li.click()}};list.appendChild(li);
+});
+
+
+const artPath=i=>i===0?'./cover.jpg':'./spiral'+String(i+1).padStart(2,'0')+'.jpg';
+const cover=document.querySelector('#cover'),layer=document.querySelector('#layer');
+const ticks=tracks.map((_,i)=>document.querySelector('.sequence').appendChild(document.createElement('i')));
+let front=cover,version=0;
+function scene(i){
+ const v=++version;
+ ticks.forEach((el,j)=>el.classList.toggle('lit',i===j));
+ const pic=new Image();pic.onload=()=>{
+ if(v!==version)return;
+ const back=front===cover?layer:cover;
+ back.style.transition='none';back.style.opacity=0;back.style.zIndex=2;back.hidden=false;back.src=pic.src;
+ back.alt=i?'Mandelbrot spiral '+(i+1):'LSD Super Soaker · 44:44';
+ front.style.zIndex=1;front.alt='';front=back;
+
+ void back.offsetWidth;back.style.transition='';back.style.opacity=1;
+ if(i+1<tracks.length){const pre=new Image();pre.src=artPath(i+1)}
+ };pic.src=artPath(i)
+}
+ticks[0].classList.add('lit');
+function playTrack(i){
+  if(i<0||i>=tracks.length)return;
+  current=i;scene(i);
+  audio.src=tracks[i].audio;
+  audio.play();
+  playBtn.textContent='⏸';
+  nowPlaying.textContent=tracks[i].title;
+  document.querySelectorAll('.tracks li').forEach((li,idx)=>{
+    li.classList.toggle('active',idx===i);
+  });
+}
+
+playBtn.addEventListener('click',()=>{
+  if(current===-1){playTrack(0);return}
+  if(audio.paused){audio.play();playBtn.textContent='⏸'}
+  else{audio.pause();playBtn.textContent='▶'}
+});
+
+document.getElementById('prevBtn').addEventListener('click',()=>{
+  if(current>0)playTrack(current-1);
+});
+document.getElementById('nextBtn').addEventListener('click',()=>{
+  if(current<tracks.length-1)playTrack(current+1);
+});
+
+audio.addEventListener('ended',()=>{
+  if(current<tracks.length-1)playTrack(current+1);
+  else playBtn.textContent='▶';
+});
+
+audio.src=tracks[0].audio;current=0;list.firstElementChild.classList.add('active');
+function sync(){playBtn.textContent=audio.paused?'▶':'Ⅱ';playBtn.setAttribute('aria-label',audio.paused?'Play':'Pause')}
+audio.onplay=sync;audio.onpause=sync;sync();audio.onerror=()=>{sync();nowPlaying.textContent='Could not load. Tap the track to retry.'};
+
+const seek=document.querySelector('#seek');
+audio.ontimeupdate=()=>seek.value=audio.duration?1000*audio.currentTime/audio.duration:0;
+seek.oninput=()=>{if(Number.isFinite(audio.duration)) audio.currentTime=audio.duration*seek.value/1000};
+</script>
+</body>
+</html>
