@@ -131,10 +131,10 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 <h1>Merry Christmas!</h1>
 <p class="sub">Love, Alice</p>
 <div class="main">
-<div class="art"><div class="canvas"><img id="cover" src="./cover.jpg" alt="LSD Super Soaker · 44:44"><img id="layer" alt="" hidden></div><div class="sequence" aria-hidden="true"></div></div>
+<div class="art"><div class="canvas"><img id="cover" src="./cover.jpg" alt="LSD Super Soaker · 48:25"><img id="layer" alt="" hidden></div><div class="sequence" aria-hidden="true"></div></div>
 <ul class="tracks" id="trackList"></ul>
 </div>
-<p class="total">16 tracks · 44:44</p>
+<p class="total">16 tracks · 48:25</p>
 </div>
 <div class="player">
 <div class="now"><span id="nowPlaying" aria-live="polite">Food and Housing Free</span></div>
@@ -146,7 +146,7 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 </div>
 </div>
 <script>
-const tracks=[{"title": "Food and Housing Free", "audio": "./01.m4a", "duration": 96.30260770975056}, {"title": "Cardboard Boxes", "audio": "./02.m4a", "duration": 57.77378684807256}, {"title": "Natural Corridor", "audio": "./03.m4a", "duration": 114.9468253968254}, {"title": "Normal People", "audio": "./04.m4a", "duration": 41.96648526077097}, {"title": "Depose the Rich", "audio": "./05.m4a", "duration": 293.19380952380953}, {"title": "In the Lab", "audio": "./06.m4a", "duration": 547.1938095238095}, {"title": "Existential Requirements", "audio": "./07.m4a", "duration": 159.52768707482994}, {"title": "How Many Drones?", "audio": "./08.m4a", "duration": 180.19487528344672}, {"title": "Melt", "audio": "./09.m4a", "duration": 96.37086167800453}, {"title": "Les Brown", "audio": "./10.m4a", "duration": 72.99378684807256}, {"title": "(I've Got a) Golden Ticket", "audio": "./11.m4a", "duration": 126.38219954648527}, {"title": "Seeds of the Dead / Strangling Fruit", "audio": "./12.m4a", "duration": 415.48124716553286}, {"title": "Starting Fires", "audio": "./13.m4a", "duration": 156.5105215419501}, {"title": "I Got My Soul Back", "audio": "./14.m4a", "duration": 88.98401360544217}, {"title": "I Like My Plants", "audio": "./15.m4a", "duration": 157.13748299319727}, {"title": "Can You Hook It Up?", "audio": "./16.m4a", "duration": 79.04}];
+const tracks=[{"title": "Food and Housing Free", "audio": "./01.m4a", "duration": 96.30260770975056}, {"title": "Cardboard Boxes", "audio": "./02.m4a", "duration": 57.77378684807256}, {"title": "Natural Corridor", "audio": "./03.m4a", "duration": 114.9468253968254}, {"title": "Normal People", "audio": "./04.m4a", "duration": 41.96648526077097}, {"title": "Depose the Rich", "audio": "./depose.m4a", "duration": 383.6}, {"title": "In the Lab", "audio": "./lab.m4a", "duration": 600.4215873015874}, {"title": "Existential Requirements", "audio": "./07.m4a", "duration": 159.52768707482994}, {"title": "How Many Drones?", "audio": "./08.m4a", "duration": 180.19487528344672}, {"title": "Melt", "audio": "./09.m4a", "duration": 96.37086167800453}, {"title": "Les Brown", "audio": "./les.m4a", "duration": 97.36}, {"title": "(I've Got a) Golden Ticket", "audio": "./ticket.m4a", "duration": 178.95839002267576}, {"title": "Seeds of the Dead / Strangling Fruit", "audio": "./12.m4a", "duration": 415.48124716553286}, {"title": "Starting Fires", "audio": "./13.m4a", "duration": 156.5105215419501}, {"title": "I Got My Soul Back", "audio": "./14.m4a", "duration": 88.98401360544217}, {"title": "I Like My Plants", "audio": "./15.m4a", "duration": 157.13748299319727}, {"title": "Can You Hook It Up?", "audio": "./16.m4a", "duration": 79.04}];
 const audio=document.getElementById('audio');
 const nowPlaying=document.getElementById('nowPlaying');
 const playBtn=document.getElementById('playBtn');
