@@ -120,6 +120,9 @@ body:before,.total{display:none}
 body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 @media(min-width:800px){#trackList{margin:0 4% 0 auto}}
 @media(max-width:799px){#trackList{max-height:calc(100dvh - 230px - env(safe-area-inset-bottom));min-height:120px;overflow-y:auto;scrollbar-width:none}}
+ 
+.canvas img,.canvas img[src$="cover.jpg"]{width:100vmax;height:100vmax;width:100dvmax;height:100dvmax;top:50%;left:50%;inset-inline-end:auto;bottom:auto;transform:translate(-50%,-50%) scale(1.4);transition:none;max-width:none}
+.canvas:after{z-index:5}
 </style>
 </head>
 <body>
@@ -163,20 +166,50 @@ tracks.forEach((t,i)=>{
 const artPath=i=>i===0?'./cover.jpg':'./spiral'+String(i+1).padStart(2,'0')+'.jpg';
 const cover=document.querySelector('#cover'),layer=document.querySelector('#layer');
 const ticks=tracks.map((_,i)=>document.querySelector('.sequence').appendChild(document.createElement('i')));
-let front=cover,version=0;
-function scene(i){
- const v=++version;
- ticks.forEach((el,j)=>el.classList.toggle('lit',i===j));
- const pic=new Image();pic.onload=()=>{
- if(v!==version)return;
- const back=front===cover?layer:cover;
- back.style.transition='none';back.style.opacity=0;back.style.zIndex=2;back.hidden=false;back.src=pic.src;
- back.alt=i?'Mandelbrot spiral '+(i+1):'LSD Super Soaker · 44:44';
- front.style.zIndex=1;front.alt='';front=back;
 
- void back.offsetWidth;back.style.transition='';back.style.opacity=1;
- if(i+1<tracks.length){const pre=new Image();pre.src=artPath(i+1)}
- };pic.src=artPath(i)
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let raf=0,front=cover,back=layer,shown=0,requestId=0;
+function position(img,d,base){
+ img.style.transform='translate(-50%,-50%) rotate('+(d*.105)+'rad) scale('+(base*Math.pow(1.455,d))+')';
+}
+function paint(level){
+ if(shown!==current)return;
+ const t=Math.max(0,Math.min(1,level-current));
+ const base=current===0?1.4-.13*t:1.27;
+ position(front,t,base);if((front.dataset.near==='yes')!==(t>.99))front.dataset.near=t>.99?'yes':'no';
+ if(current===15||back.hidden)return;
+ position(back,t-1,base);
+ const f=Math.max(0,Math.min(1,(t-.54)/.46));
+ back.style.opacity=f*f*(3-2*f);
+}
+function preload(){
+ if(shown>=15)return;
+ const i=shown,token=requestId;
+ back.onload=()=>{if(token!==requestId||shown!==i)return;back.hidden=false;back.style.zIndex=2;update()};
+ back.src=artPath(i+1);
+}
+async function scene(i){
+ const token=++requestId;
+ cancelAnimationFrame(raf);for(const el of [front,back])el.getAnimations().forEach(a=>a.cancel());
+ let next=back;
+ if(!next.src.endsWith(artPath(i).slice(1))||!next.complete||!next.naturalWidth){
+   next=new Image();next.src=artPath(i);
+   try{await next.decode()}catch{return}
+ }
+ if(token!==requestId)return;
+ const old=front,prior=back;
+ old.onload=prior.onload=next.onload=null;
+ if(next!==prior)prior.replaceWith(next);
+ front=next;back=old;shown=i;front.hidden=false;
+ front.alt='Mandelbrot spiral '+(i+1);back.alt='';
+ front.style.opacity=1;front.style.zIndex=2;
+ position(front,0,i===0?1.4:1.27);
+ if(!reduce.matches&&front.animate){
+ const same=old.src.endsWith(artPath(i-1).slice(1))&&old.dataset.near==='yes';
+ if(!same)await front.animate([{opacity:0},{opacity:1}],{duration:620,easing:'ease-in-out'}).finished.catch(()=>{});
+ }
+ if(token!==requestId)return;
+ back.hidden=true;back.style.opacity=0;front.style.zIndex=1;preload();update();
 }
 ticks[0].classList.add('lit');
 function playTrack(i){
@@ -216,6 +249,12 @@ audio.onplay=sync;audio.onpause=sync;sync();audio.onerror=()=>{sync();nowPlaying
 const seek=document.querySelector('#seek');
 audio.ontimeupdate=()=>seek.value=audio.duration?1000*audio.currentTime/audio.duration:0;
 seek.oninput=()=>{if(Number.isFinite(audio.duration)) audio.currentTime=audio.duration*seek.value/1000};
+
+function update(){cancelAnimationFrame(raf); const t=Math.min(1,audio.currentTime/tracks[current].duration); paint(current+(reduce.matches?0:t*(current===15 ? .3 : 1))); if(!document.hidden && !audio.paused&&!audio.ended&&audio.readyState>=3&&!reduce.matches)raf=requestAnimationFrame(update)} 
+function bind(){audio.addEventListener('playing',update);audio.addEventListener('play',update);audio.addEventListener('pause',update);audio.addEventListener('seeked',update);audio.addEventListener('timeupdate',update);audio.addEventListener('ended',update);audio.addEventListener('loadedmetadata',update);document.addEventListener('visibilitychange',update);reduce.addEventListener('change',update)}
+bind()
+
+preload();update();
 </script>
 </body>
 </html>
